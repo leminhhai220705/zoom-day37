@@ -1,0 +1,14 @@
+.custom-overlay {
+  background-color: #ffffff66;
+}
+
+.custom-modal {
+  background-color: aqua;
+}
+
+:global(body.modal-open) {
+  overflow: hidden;
+}
+
+:global(html.modal-open) {
+}
