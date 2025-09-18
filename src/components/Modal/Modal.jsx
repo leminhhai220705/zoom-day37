@@ -1,9 +1,11 @@
-import { useCallback, useEffect } from "react";
+import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef } from "react";
 import styles from "./Modal.module.css";
 
-const Modal = (props) => {
+const Modal = forwardRef((props, ref) => {
+  const modalRef = useRef(null);
   const {
     isOpen,
+    setIsModalOpen,
     onAfterOpen,
     onAfterClose,
     onRequestClose,
@@ -17,6 +19,24 @@ const Modal = (props) => {
     children,
   } = props;
   console.log(styles);
+
+  useImperativeHandle(
+    ref,
+    () => {
+      return {
+        open() {
+          setIsModalOpen(true);
+        },
+        close() {
+          setIsModalOpen(false);
+        },
+        toggle() {
+          setIsModalOpen(!isOpen);
+        },
+      };
+    },
+    [isOpen, setIsModalOpen],
+  );
 
   const handleEsc = useCallback(
     (e) => {
@@ -34,7 +54,7 @@ const Modal = (props) => {
     return () => {
       document.removeEventListener("keydown", handleEsc);
     };
-  }, [handleEsc]);
+  }, [handleEsc, shouldCloseOnEsc]);
 
   useEffect(() => {
     console.log(isOpen);
@@ -87,6 +107,6 @@ const Modal = (props) => {
       ;
     </div>
   );
-};
+});
 
 export default Modal;

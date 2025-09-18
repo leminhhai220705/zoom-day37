@@ -3,6 +3,11 @@ import HomeElement from "./NavCpn/HomeElement";
 import ModalDemoElement from "./NavCpn/ModalDemoElement";
 import ProfileElement from "./NavCpn/ProfileElement";
 import ScrollDemoElement from "./NavCpn/ScrollDemoElement";
+import PerformanceDemoElement from "./NavCpn/PerformanceDemoElement";
+import FocusDemoElement from "./NavCpn/FocusDemoElement";
+import HocDemoElement from "./NavCpn/HocDemoElement";
+import DataFetcherDemoElement from "./NavCpn/DataFetcherDemoElement";
+import CustomHooksDemoElement from "./NavCpn/CustomHooksDemoElement";
 
 const Navigation = () => {
   const paths = [
@@ -22,6 +27,31 @@ const Navigation = () => {
       path: "/scroll-demo",
       element: <ScrollDemoElement />,
     },
+
+    {
+      path: "/performance-demo",
+      element: <PerformanceDemoElement />,
+    },
+
+    {
+      path: "/focus-demo",
+      element: <FocusDemoElement />,
+    },
+
+    {
+      path: "/hoc-demo",
+      element: <HocDemoElement />,
+    },
+
+    {
+      path: "/data-fetcher-demo",
+      element: <DataFetcherDemoElement />,
+    },
+
+    {
+      path: "/custom-hooks-demo",
+      element: <CustomHooksDemoElement />,
+    },
   ];
 
   return (
@@ -37,7 +67,7 @@ const Navigation = () => {
               }
               to={pt.path}
             >
-              <div className="flex flex-col justify-center items-center gap-1 text-sm">{pt.element}</div>
+              <section className="flex flex-col justify-center items-center gap-1 text-sm">{pt.element}</section>
             </NavLink>
           </li>
         ))}

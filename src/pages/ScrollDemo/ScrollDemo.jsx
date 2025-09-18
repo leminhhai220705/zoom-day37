@@ -2,8 +2,8 @@ import GoToTop from "../../components/GoToTop/GoToTop";
 
 const ScrollDemo = () => {
   return (
-    <div>
-      <p>
+    <div className="">
+      <p className="">
         Lorem ipsum, dolor sit amet consectetur adipisicing elit. Inventore error temporibus, repudiandae non autem
         ipsam labore excepturi nemo sint iusto dolores quibusdam, doloremque eum amet reprehenderit, tempore quas dolore
         esse? Lorem ipsum dolor sit amet consectetur adipisicing elit. Totam aliquid assumenda quas officia dolor iste
@@ -700,10 +700,6 @@ const ScrollDemo = () => {
         rem suscipit quaerat, provident, repellat laborum enim dolore praesentium cupiditate ea laboriosam? Consectetur
         tempora hic tenetur vero suscipit adipisci architecto illo sapiente, veritatis, temporibus laborum.
       </p>
-
-      <div>
-        <GoToTop />
-      </div>
     </div>
   );
 };
